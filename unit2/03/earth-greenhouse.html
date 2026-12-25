@@ -176,5 +176,20 @@ function loop(now){
 }
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(loop));
 </script>
+<!-- 만든 사람 표시, 휴대폰을 세웠을 때 안내 -->
+<style>
+#by{position:fixed;left:8px;bottom:6px;font:11px "Noto Sans KR",sans-serif;color:#8a7f76;pointer-events:none;z-index:9}
+@media (orientation:landscape){#by{left:2px;bottom:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px}}   /* 그림과 겹치지 않게 왼쪽 가장자리에 세워서 */
+#turn{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);display:none;align-items:center;gap:8px;border:0;border-radius:999px;background:#35415A;color:#fff;font:700 15px "Noto Sans KR",sans-serif;padding:11px 18px;white-space:nowrap;cursor:pointer;z-index:9}
+@media (orientation:portrait) and (max-width:600px){#turn{display:flex}}
+</style>
+<div id="by">과하개쌤 · Instagram @too.much.science</div>
+<button id="turn" type="button" aria-label="안내 닫기">📱 가로로 돌리면 크게 보여요 ✕</button>
+<script>
+(function(){var by=document.getElementById('by'),tu=document.getElementById('turn'),mine=false;tu.onclick=function(){tu.remove()};
+ try{mine=parent!==self&&parent.location.host===location.host}catch(e){}
+ if(mine)by.remove();          // 단원 모음 화면 안에서는 모음 화면에 이미 적혀 있어요
+ if(self!==top)tu.remove()})();
+</script>
 </body>
 </html>
